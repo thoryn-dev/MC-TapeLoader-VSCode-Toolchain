@@ -151,8 +151,19 @@ Deine `.asm`-Dateien benötigen keinerlei spezielle Header oder Kommentare und k
 
 ---
 
-## ⚖️ Lizenzen & Danksagung
+## ⚖️ Lizenzen & Credits
 
-* **Dieses Template (Konfigurationen & Beispielcode):** Lizenziert unter der [MIT-Lizenz](LICENSE).
-* **MC-TapeLoader (`tools/TapeLoader`):** Eigenes Projekt ([Quellcode & Releases auf GitHub](https://github.com/thoryn-dev/MC-TapeLoader)), lizenziert unter der **GNU General Public License v3.0 (GPL-3.0)**.
-* **Macroassembler AS (`tools/asl`, `tools/p2hex`):** Entwickelt von [Alfred Arnold](http://john.ccac.rwth-aachen.de:8000/alf/), lizenziert unter der **GNU General Public License v2.0 (GPL-2.0)** ([Quellcode](http://john.ccac.rwth-aachen.de:8000/as/download.html#CSRC)).
+Dieses Projekt ist unter der MIT-Lizenz lizenziert. Siehe die [LICENSE](LICENSE) Datei für Details.
+
+### Software von Drittanbietern
+
+Diese Toolchain bündelt Softwarekomponenten von Drittanbietern, die jeweils eigenen Lizenzen unterliegen:
+
+- **Macro Assembler AS (ASL):** GNU General Public License v2.0 (GPL-2.0)
+- **MC-TapeLoader:** GNU General Public License v3.0 (GPL-3.0)
+
+Die jeweiligen Lizenztexte und der zugehörige Quellcode befinden sich im Verzeichnis `tools/`.
+
+Komponenten von Drittanbietern unterliegen weiterhin ihren ursprünglichen Lizenzen. Die MIT-Lizenz dieses Projekts gilt nicht für diese Komponenten.
+
+Weitere Einzelheiten finden du unter [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
