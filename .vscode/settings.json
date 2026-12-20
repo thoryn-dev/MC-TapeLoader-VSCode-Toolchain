@@ -1,4 +1,7 @@
 {
+    "retro.targetBoard": "0",
+    "retro.programNumber": "1",
+
     "VsCodeTaskButtons.showCounter": false,
     "VsCodeTaskButtons.tasks": [
         {
@@ -7,8 +10,13 @@
             "tooltip": "compile and generate HEX file"
         },
         {
+            "label": "$(arrow-down) WAV",
+            "task": "3. Build & Save",
+            "tooltip": "Compile and save .wav file"
+        },
+        {
             "label": "$(arrow-right) Upload",
-            "task": "3. Build & Transfer",
+            "task": "4. Build & Transfer",
             "tooltip": "Compile and load onto the board via audio"
         }
     ]

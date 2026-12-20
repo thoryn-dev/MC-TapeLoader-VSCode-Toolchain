@@ -1,3 +1,5 @@
+; 7-segment example for Profi-5E board
+
         cpu     8085            ; Zielprozessor für asl festlegen
         org     8000h           ; Startadresse laut Intel-HEX-Datei
 

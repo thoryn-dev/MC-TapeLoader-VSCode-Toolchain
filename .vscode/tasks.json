@@ -1,10 +1,18 @@
 {
     "version": "2.0.0",
+    "options": {
+        "env": {
+            "AS_MSGPATH": "${workspaceFolder}/tools"
+        }
+    },
     "tasks": [
         {
             "label": "0. Create Build Dir",
             "type": "shell",
             "command": "mkdir -p \"${workspaceFolder}/build\"",
+            "windows": {
+                "command": "if not exist \"${workspaceFolder}\\build\" mkdir \"${workspaceFolder}\\build\""
+            },
             "problemMatcher": []
         },
         {
@@ -12,9 +20,10 @@
             "type": "shell",
             "dependsOn": "0. Create Build Dir",
             "command": "${workspaceFolder}/tools/asl",
+            "windows": {
+                "command": "${workspaceFolder}/tools/asl.exe"
+            },
             "args": [
-                "-cpu",
-                "8085",
                 "-L",
                 "${file}",
                 "-olist",
@@ -29,6 +38,9 @@
             "type": "shell",
             "dependsOn": "1. Assemble (asl)",
             "command": "${workspaceFolder}/tools/p2hex",
+            "windows": {
+                "command": "${workspaceFolder}/tools/p2hex.exe"
+            },
             "args": [
                 "${workspaceFolder}/build/${fileBasenameNoExtension}.p",
                 "${workspaceFolder}/build/${fileBasenameNoExtension}.hex",
@@ -42,19 +54,45 @@
             "problemMatcher": []
         },
         {
-            "label": "3. Build & Transfer",
+            "label": "3. Build & Save",
             "type": "shell",
             "dependsOn": "2. Build HEX",
             "command": "${workspaceFolder}/tools/TapeLoader",
+            "windows": {
+                "command": "${workspaceFolder}/tools/TapeLoader.exe"
+            },
             "args": [
                 "-i",
                 "${workspaceFolder}/build/${fileBasenameNoExtension}.hex",
                 "-o",
                 "${workspaceFolder}/build/${fileBasenameNoExtension}.wav",
                 "-t",
-                "0",
-                "-a",
+                "${config:retro.targetBoard}",
+                "-p",
+                "${config:retro.programNumber}",
                 "-d"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "4. Build & Transfer",
+            "type": "shell",
+            "dependsOn": "2. Build HEX",
+            "command": "${workspaceFolder}/tools/TapeLoader",
+            "windows": {
+                "command": "${workspaceFolder}/tools/TapeLoader.exe"
+            },
+            "args": [
+                "-i",
+                "${workspaceFolder}/build/${fileBasenameNoExtension}.hex",
+                "-o",
+                "${workspaceFolder}/build/${fileBasenameNoExtension}.wav",
+                "-t",
+                "${config:retro.targetBoard}",
+                "-p",
+                "${config:retro.programNumber}",
+                "-d",
+                "-a"
             ],
             "problemMatcher": []
         }

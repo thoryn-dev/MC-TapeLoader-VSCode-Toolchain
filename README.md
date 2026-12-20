@@ -1,18 +1,22 @@
-# Retro-Mikrocomputer VS Code Toolchain
+[![GitHub License](https://img.shields.io/badge/License-MIT_License-blue.svg)](LICENSE)
 
-Eine moderne, **portable („Zero-Install“) Entwicklungsumgebung** für klassische 8-Bit-Mikrocomputer in **Visual Studio Code**. 
+🇩🇪[German Version of Readme](README.de.md)
 
-Dieses Template bringt den Assembler und das Audio-Transfer-Tool direkt im Projektordner mit. Du kannst deinen Code (8085, Z80, 6502 u. v. m.) komfortabel mit Syntax-Highlighting in VS Code schreiben, per Klick in eine Intel-HEX-Datei übersetzen und mithilfe von [MC-TapeLoader](https://github.com/thoryn-dev/MC-TapeLoader) direkt über die Soundkarte in dein Ziel-Board laden.
+# Retro Microcomputer VS Code Toolchain
 
-Zum **schnellen Starten** kannst du die simple [**Einrichtung in 2 Schritten**](#einrichtung-in-2-schritten) beschreibung nutzen. Damit solltest du sofort loslegen können. Ich haben die ausführliche Projektkonfiguration trotzdem weiter unten beschrieben, falls jemand sein Setup anpassen möchte.
+A modern, **portable ("zero-install") development environment** for classic 8-bit microcomputers in **Visual Studio Code**. 
+
+This template bundles the assembler and audio transfer tool directly inside the project folder. You can write your code (8085, Z80, 6502, and more) comfortably with syntax highlighting in VS Code, assemble it into an Intel HEX file with a click, and load it directly into your target board via the sound card using [MC-TapeLoader](https://github.com/thoryn-dev/MC-TapeLoader).
+
+For a **quick start**, you can use the simple [**2-Step Setup**](#2-step-setup). That should get you up and running immediately. I have still documented the detailed project configuration further down in case you want to customize your setup.
 
 ## ✨ Features
 
-* **Komfortabler Editor:** Syntax-Highlighting und Autovervollständigung für Intel 8080/8085 Assembler in VS Code.
-* **Zero-Install & Plattformunabhängig:** Alle benötigten Werkzeuge (`asl`, `p2hex`, `TapeLoader`) liegen fertig vorkompiliert im `tools/`-Ordner – keine systemweite Installation und kein Anpassen der `PATH`-Variablen nötig (läuft unter **Linux x86_64** und **Windows**).
-* **Direkter Audio-Transfer:** Integrierte Anbindung an `MC-TapeLoader` zur Übertragung ohne Kassettenrekorder.
-* **Ein-Klick-Workflow (PlatformIO-Stil):** Direkte Buttons in der VS-Code-Statusleiste für **Build** (`✓ Build`) und **Upload** (`➔ Upload`).
-* **Multi-Board-Unterstützung:** Unterstützt von Haus aus alle Plattformen von `MC-TapeLoader` (auswählbar über die den Parameter -t in `tasks.json`):
+* **Comfortable Editor:** Syntax highlighting and autocomplete for Intel 8080/8085 assembly in VS Code.
+* **Zero-Install & Cross-Platform:** All required tools (`asl`, `p2hex`, `TapeLoader`) come precompiled in the `tools/` folder—no system-wide installation and no `PATH` adjustments required (runs on **Linux x86_64** and **Windows**).
+* **Direct Audio Transfer:** Integrated connection to `MC-TapeLoader` for transfers without a cassette recorder.
+* **One-Click Workflow (PlatformIO Style):** Direct buttons in the VS Code status bar for **Build** (`✓ Build`) and **Upload** (`➔ Upload`).
+* **Multi-Board Support:** Supports all `MC-TapeLoader` platforms out of the box (selectable via `settings.json`):
   * **Profi-5E / 50E** (Intel 8085)
   * **MPF-1** (Zilog Z80)
   * **KIM-1** (MOS 6502)
@@ -20,121 +24,133 @@ Zum **schnellen Starten** kannst du die simple [**Einrichtung in 2 Schritten**](
 
 ---
 
-## 📂 Projektstruktur
+## 📂 Project Structure
 
 ```text
 .
 ├── .vscode/
-│   ├── extensions.json              # Empfohlene VS-Code-Erweiterungen
-│   ├── settings.json                # Konfiguration der Statusleisten-Buttons
-│   └── tasks.json                   # Build- und Upload-Automatisierung (Linux & Windows)
+│   ├── extensions.json              # Recommended VS Code extensions
+│   ├── settings.json                # Status bar button configuration
+│   └── tasks.json                   # Build and upload automation (Linux & Windows)
 ├── build/
-│   └── ...                          # Build-Dateien (.lst .p .hex .wav)
+│   └── ...                          # Build artifacts (.lst .p .hex .wav)
 ├── tools/
-│   ├── asl / asl.exe                # Macroassembler AS (Linux & Windows)
-│   ├── p2hex / p2hex.exe            # Konverter zu Intel-HEX (Linux & Windows)
-│   ├── TapeLoader / TapeLoader.exe  # Audio-Transfer-Tool (Linux & Windows)
-│   └── *.msg                        # Meldungsdateien für asl & p2hex
-├── .gitignore                       # Ignoriert temporäre Build-Dateien (.p, .lst, .hex, .wav)
-├── README.md                        # Diese Anleitung
-└── main.asm                         # Beispielprogramm
+│   ├── asl / asl.exe                # Macro Assembler AS (Linux & Windows)
+│   ├── p2hex / p2hex.exe            # Intel HEX converter (Linux & Windows)
+│   ├── TapeLoader / TapeLoader.exe  # Audio transfer tool (Linux & Windows)
+│   └── *.msg                        # Message files for asl & p2hex
+├── .gitignore                       # Ignores temporary build files (.p, .lst, .hex, .wav)
+├── README.md                        # This guide
+└── main.asm                         # Example program
 ```
 
 ---
 
-## 🛠️ Einrichtung
+## 🛠️ Setup
 
-### Einrichtung in 2 Schritten
+### 2-Step Setup
 
-1. **Repository herunterladen / klonen** und den Ordner in Visual Studio Code öffnen (*Datei -> Ordner öffnen*).
-2. **Empfohlene Erweiterungen installieren:** VS Code blendet unten rechts automatisch die Frage ein, ob die empfohlenen Erweiterungen installiert werden sollen (klicke auf *Alle installieren*):
-   * **Task Buttons** (`spencerwmiles.vscode-task-buttons`) – *für die Build- und Upload-Buttons in der Statusleiste*
-   * **i8080 Macro-Assembler** (`mborik.i8080-macroasm`) – *Syntax-Highlighting für 8080/8085*
+1. **Download / clone the repository** and open the folder in Visual Studio Code (*File -> Open Folder*).
+2. **Install recommended extensions:** VS Code automatically prompts you in the bottom-right corner to install the recommended extensions (click *Install All*):
+   * **Task Buttons** (`spencerwmiles.vscode-task-buttons`) – for the Build and Upload buttons in the status bar
+   * **i8080 Macro-Assembler** (`mborik.i8080-macroasm`) – syntax highlighting for 8080/8085
 
-*(Hinweis für Linux Nutzer, `asl` und `p2hex` sind bereits für Linux vorkompiliert im Ordner `tools` abgelegt. Sie wurde statisch gegen die C-Standardbibliothek (glibc) gelinkt und sollte auf anhieb auf allen x86/x64 Linux Systemen funktionieren. Sollte es Probleme mit dem Assembler geben, ist es ratsam den `asl` neu für das entsprechende System zu kompilieren und im `tools` Ordner abzulegen. Er kann auch systemweit installiert werden, dafür muss aber die `.vscode/tasks.json` angepasst werden. Siehe dazu [Ausführliche Einrichtung](#ausführliche-einrichtung) Punkt x)*
+*(Note for Linux users: `asl` and `p2hex` are already precompiled for Linux in the `tools` folder. They were statically linked against the C standard library (glibc) and should work out of the box on all x86/x64 Linux systems. If you run into issues with the assembler, it is advisable to recompile `asl` for your target system and place it in the `tools` folder. It can also be installed system-wide, though you will need to update `.vscode/tasks.json`. See [Detailed Setup](#detailed-setup).)*
 
-### Ausführliche Einrichtung
+### Detailed Setup
 
+1. Download **Macro Assembler AS (asl)**:
+   1. Download the latest [Windows version](http://john.ccac.rwth-aachen.de:8000/as/download.html#WIN32), extract it, and place it in the `tools` folder.
+   2. Download the latest [source code](http://john.ccac.rwth-aachen.de:8000/as/download.html#CSRC), compile it, and place it in the `tools` folder. ([see Compiling Macro Assembler AS](#compiling-macro-assembler-as))
+2. Download the latest [MC-TapeLoader release](https://github.com/thoryn-dev/MC-TapeLoader/releases)
+3. Place `TapeLoader` (Linux) and/or `TapeLoader.exe` (Windows) in the `tools` directory
+4. On Linux, make it executable if needed with `chmod +x tools/TapeLoader`
+5. Install the **Intel 8080 Macro-Assembler** extension by mborik from the VS Code Marketplace
+6. Install the **Task Buttons** extension by spencerwmiles from the VS Code Marketplace
+7. Configure build automation with `tasks.json`
+8. Configure the `✓ Build`, `↓ WAV`, and `➔ Upload` buttons with `settings.json`
 
-1. **Macroassembler AS (asl)** herunterladen:
-   1. Aktuelle [Windows Version](http://john.ccac.rwth-aachen.de:8000/as/download.html#WIN32) herunterladen, entpacken und den Ordner zur Windows-Umgebungsvariable `PATH` hinzufügen.
-   2. Aktuelle [Source Code](http://john.ccac.rwth-aachen.de:8000/as/download.html#CSRC) herunterladen und kompilieren. ([Siehe Macroassembler AS kompilieren](#macroassembler-as-kompilieren))
-2. Linux als auch Windows Version im Ordner `tools` ablegen.
-3. Aktuelle [MC-TapeLoader Version](https://github.com/thoryn-dev/MC-TapeLoader/releases) herunterladen
-4. TapeLoader (Linux) und/oder TapeLoader.exe (Windows) im Verzeichnis `tools` ablegen
-5. Unter Linux ggf. mit `chmod +x tools/TapeLoader` ausführbar machen
-6. Erweiterung **Intel 8080 Macro-Assembler** von mborik aus VS Code Extensions installieren
-7. Erweiterung **Task Buttons** von spencerwmiles in VS Code Extensions installieren
-8. Die Build Automatisierung mit `tasks.json` konfigurieren
-9. Die Tasten `✓ Build` und `➔ Upload` mit settings.json konfigurieren
+Of course, you can also use your preferred assembler and a different syntax-highlighting extension, or adapt the build and button configuration in `settings.json` and `tasks.json` to your needs. The included files are only meant as a template.
 
-Natürlich kannst du auch einen von dir bevorzugten Assembler und Extension für das Syntaxhighlighting nutzen oder die Build und Tastenkonfiguration in den Dateien `settings.json` und `tasks.json` an deine Wünsche anpassen. Die mitgelieferten Dateien dienen lediglich als Vorlage.
+#### Compiling Macro Assembler AS
 
-#### Macroassembler AS kompilieren
+Here is how to compile `Macro Assembler AS` for Linux. The resulting assembler can either be placed directly in the `tools` folder or made available system-wide. Depending on which option you choose, you need to adjust the `"command": "asl"` line in `tasks.json`.
 
-Hier habe ich beschrieben, wie der `Macroassembler AS` für Linux kompiliert wird. Der fertige Assembler kann entweder direkt im Ordner `tools` abgelegt werden oder systemweit bekannt gemacht werden. Abhängig davon, welche Variante genutzt wird muss die Zeile `"command": "asl"` in der Datei `.vscode/tasks.json` angepasst werden.
-
-Den im Repository mitgeliferten Assembler habe ich statisch gegen die C-Standardbibliothek (glibc) gelinkt um maximal Portabilität zu erreichen. Das ist bei einem selbst kompilierten Assembler nicht nötig kann aber erreicht werden in dem der Befehl `make -j$(nproc)` gegen den Befehl `make -j$(nproc) LDFLAGS="-static"` getauscht wird.
+I statically linked the assembler included in the repository against the C standard library (glibc) for maximum portability. That is not required for a self-compiled build, but you can achieve it by replacing `make -j$(nproc)` with `make -j$(nproc) LDFLAGS="-static"`.
 
 ```text
-# 1. Compiler-Werkzeuge installieren (falls noch nicht vorhanden)
+# 1. Install compiler tools (if not already installed)
 sudo apt update && sudo apt install -y build-essential wget
 
-# 2. In ein temporäres Verzeichnis wechseln und Quellcode laden
+# 2. Switch to a temporary directory and download the source code
 mkdir tmp
-cd /tmp
-wget http://john.ccac.rwth-aachen.de:8000/ftp/as/source/c_version/asl-current.tar.gz
+cd tmp
+wget [http://john.ccac.rwth-aachen.de:8000/ftp/as/source/c_version/asl-current.tar.gz](http://john.ccac.rwth-aachen.de:8000/ftp/as/source/c_version/asl-current.tar.gz)
 
-# 3. Archiv entpacken und in den Ordner wechseln
+# 3. Extract the archive and enter the directory
 tar -xzf asl-current.tar.gz
 cd asl-current
 
-# 4. Standard-Makefile aktivieren und kompilieren
+# 4. Enable the standard Makefile and compile
 cp Makefile.def-samples/Makefile.def-x86_64-unknown-linux Makefile.def
-make -j$(nproc)
+make -j\$(nproc)
 
-# 5. (Optional systemweit) Nur die ausführbaren Programme (asl, p2hex, etc.) systemweit installieren
+# 5. (Optional system-wide) Install only the executables (asl, p2hex, etc.) system-wide
 sudo cp asl p2hex p2bin plist alink /usr/local/bin/
 
-# 5. (Optional nur Projekt) Nur die ausführbaren Programme (asl, p2hex, etc.) im Projekt ablegen
-cp asl p2hex /dein/projektordner/tools/
+# 5. (Optional project-only) Place only the executables (asl, p2hex, etc.) in the project
+cp asl p2hex /your/project/folder/tools/
 ```
 
-Danach kann mit `asl -version` und `p2hex -version` geprüft werden ob alles funktioniert hat.
+Afterward, you can verify that everything works with `asl -version` and `p2hex -version`.
 
-### Mitgelieferte Version in diesem Template Projekt
+### Bundled Versions in This Template Project
 
 * **MC-TapeLoader:** v1.3.0-beta
 * **GLIBC:** Ubuntu GLIBC 2.39-0ubuntu8.13
-* **Macroassembler AS:** Makroassembler 1.42 Beta [Bld 318]
+* **Macro Assembler AS:** Macro Assembler 1.42 Beta [Bld 318]
 * **P2HEX:** P2HEX V1.42 Beta [Bld 318]
 
 ---
 
-## 🚀 Verwendung
+## 🚀 Usage
 
-1. **Hardware verbinden:** Verbinde den Audio-Ausgang (Line-Out / Kopfhörerbuchse) deines PCs mit dem Kassetten-Eingang deines Mikrocomputer-Boards.
-2. Öffne deine `.asm`-Datei im Editor (z. B. `main.asm`).
-3. **CPU im Code festlegen:** Schreibe in die erste Zeile deiner `.asm`-Datei die gewünschte CPU, z. B.:
-   * `cpu 8085` (für Profi-5E)
-   * `cpu z80` (für MPF-1 oder LC-80)
-   * `cpu 6502` (für KIM-1)
-4. **Nur kompilieren:** `✓ Build`: Übersetzt die aktuell geöffnete `.asm`-Datei und erzeugt eine `.hex`- sowie eine `.lst`-Datei.
-5. **Board empfangsbereit machen:** Starte am Mikrocomputer die Tape-Load-Routine im Monitor.
-6. **Auf den Mikrocomputer laden:** Klicke in VS Code unten auf `➔ Upload`. Der Code wird kompiliert und sofort als Audiosignal übertragen.
-   > ⚠️ **Warnung:** `MC-TapeLoader` gibt das Audiosignal mit voller Lautstärke (Full Scale) aus. Ziehe unbedingt Kopfhörer ab und regle die Systemlautstärke passend für dein Board ein!
+1. **Connect hardware:** Connect your PC's audio output (line-out / headphone jack) to the cassette input of your microcomputer board.
+2. Open your `.asm` file in the editor (e.g., `main.asm`).
+3. **Set the CPU in code:** Put the desired CPU directive on the first line of your `.asm` file, e.g.:
+   * `cpu 8085` (for Profi-5E)
+   * `cpu z80` (for MPF-1 or LC-80)
+   * `cpu 6502` (for KIM-1)
+4. **Configure target board:** Set your target board and the program number to transfer in `settings.json` (see [Configuring the Target Board](#configuring-the-target-board)).
+5. **Compile only (`✓ Build`):** Assembles the currently open `.asm` file and generates a `.hex` and a `.lst` file in the `build` folder.
+6. **Generate .wav only (`↓ WAV`):** Assembles the currently open `.asm` file and generates both a `.hex` and a `.wav` file in the `build` folder (if you only need the `.wav` file without audio output).
+7. **Prepare the board:** Start the tape-load routine in the monitor on your microcomputer.
+8. **Upload to the microcomputer:** Click `➔ Upload` at the bottom of VS Code. The code is compiled and immediately transmitted as an audio signal.
 
-### 💡 Anpassung für andere Boards
+> ⚠️ **Warning:** `MC-TapeLoader` outputs the audio signal at full scale. Be sure to unplug headphones and set your system volume appropriately for your board!
 
-`MC-TapeLoader` unterstützt neben dem Profi-5E auch weitere Einplatinencomputer. In der Datei `.vscode/tasks.json` kann der Parameter `-t` entsprechend angepasst werden:
+## ⚙️ Configuring the Target Board
 
-* `-t 0` = Profi-5E / 50E *(Standard)*
-* `-t 1` = MPF-1
-* `-t 2` = KIM-1
-* `-t 3` = LC-80
+Your `.asm` files do not need any special headers or comments and can be copied into the project unchanged. Only the appropriate CPU directive for the assembler must be specified, e.g. `cpu 8085`, `cpu z80`, or `cpu 6502`. The target system is configured centrally in `.vscode/settings.json`:
+
+```json
+{
+    "retro.targetBoard": "0",
+    "retro.programNumber": "1"
+}
+```
+
+* **`"retro.targetBoard"`** sets the target platform for `MC-TapeLoader`:
+  * `"0"` = Kammerer Profi-5E / 50E *(Default)*
+  * `"1"` = Multitech MPF-1
+  * `"2"` = MOS KIM-1
+  * `"3"` = Mikroelektronik LC-80
+* **`"retro.programNumber"`** sets the program number transmitted with the payload *(relevant for platforms such as MPF-1 or KIM-1; default is `"1"`)*.
 
 ---
 
-## 🙏 Danksagung & Lizenzen
+## ⚖️ Licenses & Credits
 
-* Ein besonderer Dank geht an [Alfred Arnold](http://john.ccac.rwth-aachen.de:8000/alf/) für die Entwicklung und Pflege des **Macroassembler AS.**
+* **This Template (configurations & example code):** Licensed under the [MIT License](LICENSE).
+* **MC-TapeLoader (`tools/TapeLoader`):** Independent project ([Source code & releases on GitHub](https://github.com/thoryn-dev/MC-TapeLoader)), licensed under the **GNU General Public License v3.0 (GPL-3.0)**.
+* **Macro Assembler AS (`tools/asl`, `tools/p2hex`):** Developed by [Alfred Arnold](http://john.ccac.rwth-aachen.de:8000/alf/), licensed under the **GNU General Public License v2.0 (GPL-2.0)** ([Source code](http://john.ccac.rwth-aachen.de:8000/as/download.html#CSRC)).
