@@ -1,0 +1,15 @@
+{
+    "VsCodeTaskButtons.showCounter": false,
+    "VsCodeTaskButtons.tasks": [
+        {
+            "label": "$(check) Build",
+            "task": "2. Build HEX",
+            "tooltip": "compile and generate HEX file"
+        },
+        {
+            "label": "$(arrow-right) Upload",
+            "task": "3. Build & Transfer",
+            "tooltip": "Compile and load onto the board via audio"
+        }
+    ]
+}

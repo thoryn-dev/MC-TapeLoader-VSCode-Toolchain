@@ -1,0 +1,18 @@
+# Macroassembler AS (asl) Build-Artefakte
+*.p
+*.lst
+*.hex
+*.bin
+*.map
+
+# MC-TapeLoader Audio-Ausgaben
+*.wav
+
+# Betriebssystem- und Editor-Dateien
+.DS_Store
+Thumbs.db
+*~
+*.bak
+
+# private folder for notes
+private/

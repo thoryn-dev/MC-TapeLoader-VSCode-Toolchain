@@ -1,0 +1,62 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "0. Create Build Dir",
+            "type": "shell",
+            "command": "mkdir -p \"${workspaceFolder}/build\"",
+            "problemMatcher": []
+        },
+        {
+            "label": "1. Assemble (asl)",
+            "type": "shell",
+            "dependsOn": "0. Create Build Dir",
+            "command": "${workspaceFolder}/tools/asl",
+            "args": [
+                "-cpu",
+                "8085",
+                "-L",
+                "${file}",
+                "-olist",
+                "${workspaceFolder}/build/${fileBasenameNoExtension}.lst",
+                "-o",
+                "${workspaceFolder}/build/${fileBasenameNoExtension}.p"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "2. Build HEX",
+            "type": "shell",
+            "dependsOn": "1. Assemble (asl)",
+            "command": "${workspaceFolder}/tools/p2hex",
+            "args": [
+                "${workspaceFolder}/build/${fileBasenameNoExtension}.p",
+                "${workspaceFolder}/build/${fileBasenameNoExtension}.hex",
+                "-F",
+                "Intel"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "3. Build & Transfer",
+            "type": "shell",
+            "dependsOn": "2. Build HEX",
+            "command": "${workspaceFolder}/tools/TapeLoader",
+            "args": [
+                "-i",
+                "${workspaceFolder}/build/${fileBasenameNoExtension}.hex",
+                "-o",
+                "${workspaceFolder}/build/${fileBasenameNoExtension}.wav",
+                "-t",
+                "0",
+                "-a",
+                "-d"
+            ],
+            "problemMatcher": []
+        }
+    ]
+}
