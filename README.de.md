@@ -29,19 +29,27 @@ Zum **schnellen Starten** kannst du die simple [**Einrichtung in 2 Schritten**](
 ```text
 .
 ├── .vscode/
-│   ├── extensions.json              # Empfohlene VS-Code-Erweiterungen
-│   ├── settings.json                # Konfiguration der Statusleisten-Buttons
-│   └── tasks.json                   # Build- und Upload-Automatisierung (Linux & Windows)
+│   ├── extensions.json                    # Empfohlene VS-Code-Erweiterungen
+│   ├── settings.json                      # Konfiguration der Statusleisten-Buttons
+│   └── tasks.json                         # Build- und Upload-Automatisierung (Linux & Windows)
 ├── build/
-│   └── ...                          # Build-Dateien (.lst .p .hex .wav)
+│   └── ...                                # Build-Dateien (.lst .p .hex .wav)
 ├── tools/
-│   ├── asl / asl.exe                # Macroassembler AS (Linux & Windows)
-│   ├── p2hex / p2hex.exe            # Konverter zu Intel-HEX (Linux & Windows)
-│   ├── TapeLoader / TapeLoader.exe  # Audio-Transfer-Tool (Linux & Windows)
-│   └── *.msg                        # Meldungsdateien für asl & p2hex
-├── .gitignore                       # Ignoriert temporäre Build-Dateien (.p, .lst, .hex, .wav)
-├── README.md                        # Diese Anleitung
-└── main.asm                         # Beispielprogramm
+│   ├── licenses
+│   │   ├── GPL-2.0.txt                    # Lizenztext für Macroassembler AS
+│   │   └── GPL-3.0.txt                    # Lizenztext für MC-TapeLoader
+│   ├── sources
+│   │   └── asl-1.42 Beta [Bld 319].tar.gz # Verwendeter Quellcode für Macroassembler AS
+│   ├── asl / asl.exe                      # Macroassembler AS (Linux & Windows)
+│   ├── p2hex / p2hex.exe                  # Konverter zu Intel-HEX (Linux & Windows)
+│   ├── TapeLoader / TapeLoader.exe        # Audio-Transfer-Tool (Linux & Windows)
+│   └── *.msg                              # Meldungsdateien für asl & p2hex
+├── .gitignore                             # Ignoriert temporäre Build-Dateien (.p, .lst, .hex, .wav)
+├── LICENSE                                # Lizenztext dieses Repositorys
+├── main.asm                               # Beispielprogramm
+├── README.de.md                           # Deutsche Anleitung
+├── README.md                              # Englische Anleitung
+└── THIRD-PARTY-NOTICES.md                 # Copyright Hinweis zu Drittanbieter-Software
 ```
 
 ---
@@ -55,7 +63,7 @@ Zum **schnellen Starten** kannst du die simple [**Einrichtung in 2 Schritten**](
    * **Task Buttons** (`spencerwmiles.vscode-task-buttons`) – für die Build- und Upload-Buttons in der Statusleiste
    * **i8080 Macro-Assembler** (`mborik.i8080-macroasm`) – Syntax-Highlighting für 8080/8085
 
-*(Hinweis für Linux-Nutzer: `asl` und `p2hex` sind bereits für Linux vorkompiliert im Ordner `tools` abgelegt. Sie wurden statisch gegen die C-Standardbibliothek (glibc) gelinkt und sollten auf Anhieb auf allen x86/x64-Linux-Systemen funktionieren. Sollte es Probleme mit dem Assembler geben, ist es ratsam, den `asl` neu für das entsprechende System zu kompilieren und im `tools`-Ordner abzulegen. Er kann auch systemweit installiert werden, dafür muss aber die `.vscode/tasks.json` angepasst werden. Siehe dazu [Ausführliche Einrichtung](#ausführliche-einrichtung).)*
+*(Hinweis für Linux-Nutzer: `asl` und `p2hex` sind bereits für Linux vorkompiliert im Ordner `tools` abgelegt. Sie wurden auf Linux Mint 22.3 - Cinnamon 64-bit (Kernel 7.0.0-44-generic) kompiliert und dynamisch gegen die C-Standardbibliothek (glibc) gelinkt. Sollte es Probleme mit dem Assembler geben, ist es ratsam, den `asl` neu für das entsprechende System zu kompilieren und im `tools`-Ordner abzulegen. Er kann auch systemweit installiert werden, dafür muss aber die `.vscode/tasks.json` angepasst werden. Siehe dazu [Ausführliche Einrichtung](#ausführliche-einrichtung) und [Macroassembler AS kompilieren](#macroassembler-as-kompilieren).)*
 
 ### Ausführliche Einrichtung
 
@@ -75,8 +83,6 @@ Natürlich kannst du auch einen von dir bevorzugten Assembler und eine andere Ex
 #### Macroassembler AS kompilieren
 
 Hier habe ich beschrieben, wie der `Macroassembler AS` für Linux kompiliert wird. Der fertige Assembler kann entweder direkt im Ordner `tools` abgelegt oder systemweit bekannt gemacht werden. Abhängig davon, welche Variante genutzt wird, muss die Zeile `"command": "asl"` in der Datei `tasks.json` angepasst werden.
-
-Den im Repository mitgelieferten Assembler habe ich statisch gegen die C-Standardbibliothek (glibc) gelinkt, um maximale Portabilität zu erreichen. Das ist bei einem selbst kompilierten Assembler nicht nötig, kann aber erreicht werden, indem der Befehl `make -j$(nproc)` gegen den Befehl `make -j$(nproc) LDFLAGS="-static"` getauscht wird.
 
 ```text
 # 1. Compiler-Werkzeuge installieren (falls noch nicht vorhanden)
@@ -107,11 +113,12 @@ Danach kann mit `asl -version` und `p2hex -version` geprüft werden, ob alles fu
 ### Mitgelieferte Versionen in diesem Template-Projekt
 
 * **MC-TapeLoader:** v1.3.0-beta
-* **GLIBC:** Ubuntu GLIBC 2.39-0ubuntu8.13
-* **Macroassembler AS:** Makroassembler 1.42 Beta [Bld 318]
-* **P2HEX:** P2HEX V1.42 Beta [Bld 318]
+* **Macroassembler AS:** Makroassembler 1.42 Beta [Bld 319]
+* **P2HEX:** P2HEX V1.42 Beta [Bld 319]
 
-Wenn sich im Schwesterprojekt [MC-TapeLoader](https://github.com/thoryn-dev/MC-TapeLoader) etwas ändert werde ich dieses Repository nachziehen.
+### Getestete Betriebssysteme
+
+* Linux Mint 22.3 - Cinnamon 64-bit (Kernel 7.0.0-44-generic)
 
 ---
 
