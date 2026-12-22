@@ -41,7 +41,9 @@
                 "-olist",
                 "${workspaceFolder}/build/${fileBasenameNoExtension}.lst",
                 "-o",
-                "${workspaceFolder}/build/${fileBasenameNoExtension}.p"
+                "${workspaceFolder}/build/${fileBasenameNoExtension}.p",
+                "-i",
+                "${workspaceFolder}/include/"
             ],
             "problemMatcher": []
         },

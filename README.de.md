@@ -32,8 +32,10 @@ Zum **schnellen Starten** kannst du die simple [**Einrichtung in 2 Schritten**](
 │   ├── extensions.json                    # Empfohlene VS-Code-Erweiterungen
 │   ├── settings.json                      # Konfiguration der Statusleisten-Buttons
 │   └── tasks.json                         # Build- und Upload-Automatisierung (Linux & Windows)
-├── build/
-│   └── ...                                # Build-Dateien (.lst .p .hex .wav)
+├── build/                                 # Build-Dateien (.lst .p .hex .wav)
+│   └── ...
+├── include/                               # Ordner für Assembler Inkludierungen 
+│   └── ...
 ├── tools/
 │   ├── licenses
 │   │   ├── GPL-2.0.txt                    # Lizenztext für Macroassembler AS
@@ -46,7 +48,7 @@ Zum **schnellen Starten** kannst du die simple [**Einrichtung in 2 Schritten**](
 │   └── *.msg                              # Meldungsdateien für asl & p2hex
 ├── .gitignore                             # Ignoriert temporäre Build-Dateien (.p, .lst, .hex, .wav)
 ├── LICENSE                                # Lizenztext dieses Repositorys
-├── main.asm                               # Beispielprogramm
+├── profi_5e.asm                           # Beispielprogramm Profi-5E
 ├── README.de.md                           # Deutsche Anleitung
 ├── README.md                              # Englische Anleitung
 └── THIRD-PARTY-NOTICES.md                 # Copyright Hinweis zu Drittanbieter-Software

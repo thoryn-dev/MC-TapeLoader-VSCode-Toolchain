@@ -32,8 +32,10 @@ For a **quick start**, you can use the simple [**2-Step Setup**](#2-step-setup).
 │   ├── extensions.json                    # Recommended VS Code extensions
 │   ├── settings.json                      # Status bar button configuration
 │   └── tasks.json                         # Build and upload automation (Linux & Windows)
-├── build/
-│   └── ...                                # Build artifacts (.lst .p .hex .wav)
+├── build/                                 # Build artifacts (.lst .p .hex .wav)
+│   └── ...
+├── include/                               # Folder for Assembler Inclusions
+│   └── ...
 ├── tools/
 │   ├── licenses
 │   │   ├── GPL-2.0.txt                    # License text for Macroassembler AS
@@ -46,7 +48,7 @@ For a **quick start**, you can use the simple [**2-Step Setup**](#2-step-setup).
 │   └── *.msg                              # Message files for asl & p2hex
 ├── .gitignore                             # Ignores temporary build files (.p, .lst, .hex, .wav)
 ├── LICENSE                                # License text of this repository
-├── main.asm                               # Example program
+├── profi_5e.asm                           # Example program Profi-5E
 ├── README.de.md                           # German instructions
 ├── README.md                              # English instructions
 └── THIRD-PARTY-NOTICES.md                 # Copyright notice regarding third-party software

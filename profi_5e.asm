@@ -1,4 +1,8 @@
+;===================================================================
 ; 7-segment example for Profi-5E board
+;===================================================================
+
+        include "profi_5e.inc"
 
         cpu     8085            ; Zielprozessor für asl festlegen
         org     8000h           ; Startadresse laut Intel-HEX-Datei
@@ -8,10 +12,10 @@ start:
 loop:
         mov     l, a            ; L = A
         mov     h, a            ; H = A (HL enthält nun z. B. 0101h)
-        shld    87feh           ; HL an Adresse 87FEh/87FFh speichern
-        shld    87fch           ; HL an Adresse 87FCh/87FDh speichern
-        shld    87fah           ; HL an Adresse 87FAh/87FBh speichern
-        shld    87f8h           ; HL an Adresse 87F8h/87F9h speichern
+        shld    SEG_1           ; HL an Adresse 87FEh/87FFh speichern
+        shld    SEG_2           ; HL an Adresse 87FCh/87FDh speichern
+        shld    SEG_3           ; HL an Adresse 87FAh/87FBh speichern
+        shld    SEG_4           ; HL an Adresse 87F8h/87F9h speichern
         rlc                     ; Bitmuster im Akkumulator nach links rotieren
         mov     d, a            ; Aktuelles Bitmuster in D sichern
         mvi     a, 01h          ; Parameter (01h) für Unterprogramm vorbereiten
