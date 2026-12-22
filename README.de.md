@@ -119,6 +119,8 @@ Danach kann mit `asl -version` und `p2hex -version` geprüft werden, ob alles fu
 ### Getestete Betriebssysteme
 
 * Linux Mint 22.3 - Cinnamon 64-bit (Kernel 7.0.0-44-generic)
+* Windows 11 Pro 64-bit 26H2
+* Windows 10 Pro 64-bit 22H2
 
 ---
 
@@ -174,3 +176,11 @@ Die jeweiligen Lizenztexte und der zugehörige Quellcode befinden sich im Verzei
 Komponenten von Drittanbietern unterliegen weiterhin ihren ursprünglichen Lizenzen. Die MIT-Lizenz dieses Projekts gilt nicht für diese Komponenten.
 
 Weitere Einzelheiten finden du unter [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+### 🤝 Danksagung
+
+Ein besonderen Dank geht an,
+* meinen Kollegen **Dennis Clemen** für das Testen der Toolchain unter Windows
+* [**Alfred Arnold**](http://john.ccac.rwth-aachen.de:8000/alf/) für die unermütliche Arbeit an Macroassembler AS
+* [**Volker Pohlers**](https://hc-ddr.hucki.net/wiki/doku.php/start) für die Bewahrung des Wissens über historische Computertechnik der DDR
+* [**Jens Müller**](http://www.jens-mueller.org/jkcemu/) für die Bereitstellung des grandiosen Emulators [`JKCEMU`]

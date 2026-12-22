@@ -116,9 +116,11 @@ Afterward, you can verify that everything works with `asl -version` and `p2hex -
 * **Macroassembler AS:** Makroassembler 1.42 Beta [Bld 319]
 * **P2HEX:** P2HEX V1.42 Beta [Bld 319]
 
-### Getestete Betriebssysteme
+### Tested operating systems
 
 * Linux Mint 22.3 - Cinnamon 64-bit (Kernel 7.0.0-44-generic)
+* Windows 11 Pro 64-bit 26H2
+* Windows 10 Pro 64-bit 22H2
 
 ---
 
@@ -174,3 +176,11 @@ The respective license texts and corresponding source code are provided in the `
 Third-party components remain subject to their original licenses. The MIT License of this project does not apply to these components.
 
 For further details, see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+### 🤝 Acknowledgements
+
+Special thanks go to:
+* my colleague **Dennis Clemen** for testing the toolchain under Windows
+* [**Alfred Arnold**](http://john.ccac.rwth-aachen.de:8000/alf/) for his tireless work on Macroassembler AS
+* [**Volker Pohlers**](https://hc-ddr.hucki.net/wiki/doku.php/start) for preserving knowledge about historical computer technology in the GDR
+* [**Jens Müller**](http://www.jens-mueller.org/jkcemu/) for providing the fantastic emulator JKCEMU
