@@ -45,7 +45,32 @@
                 "-i",
                 "${workspaceFolder}/include/"
             ],
-            "problemMatcher": []
+            "problemMatcher": [
+                {
+                    "owner": "asl-error",
+                    "fileLocation": ["relative", "${workspaceFolder}"],
+                    "severity": "error",
+                    "pattern": {
+                        "regexp": "^[>\\s]+(.+?)\\((\\d+)\\)(?::(\\d+))?:\\s*(?:Fehler|error)(?:\\s*#?\\d+)?:\\s*(.+)$",
+                        "file": 1,
+                        "line": 2,
+                        "column": 3,
+                        "message": 4
+                    }
+                },
+                {
+                    "owner": "asl-warning",
+                    "fileLocation": ["relative", "${workspaceFolder}"],
+                    "severity": "warning",
+                    "pattern": {
+                        "regexp": "^[>\\s]+(.+?)\\((\\d+)\\)(?::(\\d+))?:\\s*(?:Warnung|warning)(?:\\s*#?\\d+)?:\\s*(.+)$",
+                        "file": 1,
+                        "line": 2,
+                        "column": 3,
+                        "message": 4
+                    }
+                }
+            ]
         },
         {
             "label": "2. Build HEX",
@@ -111,7 +136,18 @@
                 "-d",
                 "-a"
             ],
-            "problemMatcher": []
+            "problemMatcher": {
+                "owner": "tapeloader",
+                "fileLocation": ["autoDetect", "${workspaceFolder}"],
+                "pattern": {
+                    "regexp": "^\\[([^\\]]+)\\]:\\((\\d+)\\)\\((\\d+)\\):(error|warning|info):(.*)$",
+                    "file": 1,
+                    "line": 2,
+                    "column": 3,
+                    "severity": 4,
+                    "message": 5
+                }
+            }
         }
     ]
 }
